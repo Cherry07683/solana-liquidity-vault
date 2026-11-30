@@ -2,7 +2,7 @@
  * Неделя 11: свои тестовые токены + свой CLMM-пул на Raydium (devnet).
  *
  * Что делает скрипт:
- *   1. Создаёт два SPL-токена (decimals = 6) и минтит их на твой кошелёк
+ *   1. Использует существующий TOKEN_A и создаёт TOKEN_B (decimals = 6) и минтит их на твой кошелёк
  *   2. Создаёт CLMM-пул TOKEN_A / TOKEN_B на Raydium devnet
  *   3. Сохраняет адреса в devnet-pool.json (пригодится на неделях 12-13)
  *
@@ -49,7 +49,9 @@ async function main() {
 
   // ─── 1. Свои токены ────────────────────────────────────────────────────────
   console.log("\n[1/3] Создаю тестовые токены...");
-  const mintA = await createMint(connection, owner, owner.publicKey, null, DECIMALS);
+  const mintA = new PublicKey(
+    "5PR1AFny4CvLkvwc7bfRhkhTnc5e7xz1gk276mtj1AKR"
+  );
   const mintB = await createMint(connection, owner, owner.publicKey, null, DECIMALS);
   for (const [name, mint] of [["TOKEN_A", mintA], ["TOKEN_B", mintB]] as const) {
     const ata = await getOrCreateAssociatedTokenAccount(connection, owner, mint, owner.publicKey);
