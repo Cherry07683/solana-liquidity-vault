@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/simple_vault.json`.
  */
 export type SimpleVault = {
-  "address": "EbojNUfh9Jk6dyZaaQAJWofbdnkvdxfQbeAPq6iWoHAu",
+  "address": "51HTESUFQL99aqE8Wy1cU4HSTEhBr6gEx4zBViJ738qF",
   "metadata": {
     "name": "simpleVault",
     "version": "0.1.0",

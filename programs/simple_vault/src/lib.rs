@@ -4,7 +4,7 @@ use anchor_spl::token::{self, Burn, Mint, MintTo, Token, TokenAccount, Transfer}
 pub mod raydium;
 use raydium::*;
 
-declare_id!("EbojNUfh9Jk6dyZaaQAJWofbdnkvdxfQbeAPq6iWoHAu");
+declare_id!("51HTESUFQL99aqE8Wy1cU4HSTEhBr6gEx4zBViJ738qF");
 
 #[program]
 pub mod simple_vault {
