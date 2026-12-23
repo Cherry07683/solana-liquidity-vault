@@ -1,0 +1,8 @@
+{
+  "cluster": "devnet",
+  "clmmProgram": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",
+  "tokenA": "5PR1AFny4CvLkvwc7bfRhkhTnc5e7xz1gk276mtj1AKR",
+  "tokenB": "6AoATVdv3zJCD62UhDhMkhZCHxp91rNbXzuoqzWWiBBd",
+  "poolId": "ABsmdkLBGEugZ2pwMYfY4ndu5wyfrshxhDxV9MmrtDyk",
+  "ammConfig": "CD4aJtX11cqTCAc83nxSPkkh5JW2yjD6uwHeovjqQ1qu"
+}

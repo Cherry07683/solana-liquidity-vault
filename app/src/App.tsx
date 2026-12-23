@@ -1,3 +1,4 @@
+import { AdminDashboard } from "./components/admin/AdminDashboard";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionForm } from "./components/ActionForm";
 import { EXPLORER, TOKEN_MINT, TOKEN_SYMBOL } from "./config";
@@ -141,7 +142,7 @@ export default function App() {
     <div className="page">
       <header>
         <div>
-          <h1>Simple Vault</h1>
+          <h1>Solana Liquidity Vault</h1>
           <p className="muted">
             Учебный vault на Solana <span className="badge">devnet</span>
           </p>
@@ -158,7 +159,7 @@ export default function App() {
             </>
           ) : (
             <>
-              <button onClick={() => connect("injected")}>Подключить Phantom</button>
+              <button onClick={() => connect("injected")}>Connect Phantom / Solflare</button>
               {import.meta.env.DEV && (
                 <button className="ghost" onClick={() => connect("dev")}>
                   Тестовый кошелёк
@@ -317,9 +318,16 @@ export default function App() {
         </section>
       )}
 
+      {import.meta.env.DEV && vault && (
+        <AdminDashboard
+          inMarket={vault.inMarket}
+          positionOpen={vault.positionOpen}
+          pairSet={vault.pairSet}
+        />
+      )}
+
       <footer className="muted small">
-        Swap, позицию Raydium и sync_vault выполняет админ скриптами и тестами (недели 12–13). Сайт только
-        показывает, в каком режиме vault.
+        Solana Liquidity Vault · Raydium CLMM · Devnet
       </footer>
     </div>
   );

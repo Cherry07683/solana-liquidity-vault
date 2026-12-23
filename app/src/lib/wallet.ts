@@ -16,6 +16,7 @@ export interface BrowserWallet {
 
 interface InjectedProvider {
   isPhantom?: boolean;
+  isSolflare?: boolean;
   publicKey?: PublicKey | null;
   connect(opts?: { onlyIfTrusted?: boolean }): Promise<{ publicKey: PublicKey }>;
   disconnect(): Promise<void>;
@@ -28,7 +29,7 @@ interface InjectedProvider {
 
 function injectedProvider(): InjectedProvider | undefined {
   const w = window as any;
-  return w.phantom?.solana ?? w.solana;
+  return w.phantom?.solana ?? w.solflare ?? w.solana;
 }
 
 export const hasInjectedWallet = () => injectedProvider() !== undefined;
@@ -39,7 +40,7 @@ export async function connectInjected(onlyIfTrusted = false): Promise<BrowserWal
   const { publicKey } = await provider.connect(onlyIfTrusted ? { onlyIfTrusted } : undefined);
   return {
     kind: "injected",
-    name: provider.isPhantom ? "Phantom" : "Кошелёк",
+    name: provider.isPhantom ? "Phantom" : provider.isSolflare ? "Solflare" : "Solana Wallet",
     publicKey: new PublicKey(publicKey.toString()),
     signTransaction: (tx) => provider.signTransaction(tx),
     signAllTransactions: (txs) => provider.signAllTransactions(txs),

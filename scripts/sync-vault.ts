@@ -252,7 +252,7 @@ async function main() {
 
   const save = () => fs.writeFileSync(
     "devnet-pool.json",
-    JSON.stringify(config, null, 2) + "\\n"
+    JSON.stringify(config, null, 2) + "\n"
   );
 
   save();

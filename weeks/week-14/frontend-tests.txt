@@ -1,0 +1,15 @@
+yarn run v1.22.22
+$ vitest run
+
+ RUN  v3.2.7 /Users/azharakhamitbek/Documents/Solana/vault-dev/app
+
+ ✓ src/lib/lib.test.ts (23 tests) 5ms
+ ✓ src/lib/balance.test.ts (2 tests) 4ms
+ ✓ src/lib/pda.test.ts (2 tests) 2ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  21:24:16
+   Duration  485ms (transform 104ms, setup 0ms, collect 533ms, tests 11ms, environment 0ms, prepare 171ms)
+
+Done in 1.85s.

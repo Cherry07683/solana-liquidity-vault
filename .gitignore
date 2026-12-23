@@ -27,3 +27,8 @@ devnet-wallet.json
 
 # Адреса, созданные скриптом create-pool (у каждого студента свои)
 devnet-pool.json
+
+# Local administrative files
+.env
+.env.*
+devnet-pool.json.bak

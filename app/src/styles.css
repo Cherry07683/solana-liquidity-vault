@@ -235,3 +235,80 @@ a {
 footer {
   margin-top: 24px;
 }
+
+/* Week 14 — Administrator Dashboard */
+
+.admin-dashboard {
+  margin-top: 24px;
+}
+
+.admin-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.admin-badges span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.admin-action {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.admin-action h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.admin-action p {
+  font-size: 13px;
+  opacity: 0.75;
+  margin: 0 0 8px;
+}
+
+.admin-action input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-action button {
+  margin-top: auto;
+}
+
+.admin-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-message {
+  padding: 14px;
+  margin-t: 18px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.1);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

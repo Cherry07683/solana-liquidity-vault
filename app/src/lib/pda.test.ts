@@ -1,20 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { PublicKey } from "@solana/web3.js";
-import { cardPdaFor, vaultPdaFor } from "./vault";
+import { vaultPdaFor, cardPdaFor } from "./vault";
 
-// Реальные аккаунты на devnet, которые создал сам контракт (наш демо-vault и карточка
-// тестового кошелька). Mint зашит здесь, а не взят из vault-config.json: после
-// `yarn setup-demo` конфиг меняется, а проверка seeds должна остаться.
-const DEMO_MINT = new PublicKey("HPQhcuZG2dVbkDXraoE8mnNQZmuir42fDQ7Jc3ooDppi");
-const DEMO_VAULT = "DfRo9KAMbjoY3hEKMrKSuJ2zBxZQ2TXGP93vywkqN34J";
+const DEMO_MINT = new PublicKey(
+  "5PR1AFny4CvLkvwc7bfRhkhTnc5e7xz1gk276mtj1AKR"
+);
 
-describe("PDA совпадают с теми, что создал контракт", () => {
-  it("vault: seeds [vault, token_mint]", () => {
-    expect(vaultPdaFor(DEMO_MINT).toBase58()).toBe(DEMO_VAULT);
+const DEMO_VAULT =
+  "J58tHCcyPBtVU9dTv4tKa9A1ddSGaNHwedf5CUNn4u7H";
+
+const DEMO_USER = new PublicKey(
+  "4tyT7ARRAofJiTnE2FkXaP1dFjw9N1Mn3U7o3yGotENW"
+);
+
+const DEMO_CARD =
+  "9cNQB2FrLCEMgnm4wFabtA5ewjnc7QiYUXoPEouwQmwQ";
+
+describe("Devnet PDA verification", () => {
+  it("derives the deployed vault PDA", () => {
+    expect(
+      vaultPdaFor(DEMO_MINT).toBase58()
+    ).toBe(DEMO_VAULT);
   });
 
-  it("карточка: seeds [user_card, vault, user], а не [user_card, user, vault]", () => {
-    const user = new PublicKey("9dxphrAwvbknrvjBnGg3FsN5nQooW3uLeK2kzJy9WiLG");
-    expect(cardPdaFor(new PublicKey(DEMO_VAULT), user).toBase58()).toBe("9Ws2QUpnvgCKxsLYezNbm69WiBhWuyod3xTZBZRcVk13");
+  it("derives the deployed user card PDA", () => {
+    expect(
+      cardPdaFor(
+        new PublicKey(DEMO_VAULT),
+        DEMO_USER
+      ).toBase58()
+    ).toBe(DEMO_CARD);
   });
 });
