@@ -821,3 +821,15 @@ The original instructor documentation is preserved in GUIDE.md.
 
 Based on the instructor-provided Simple Vault template:
 https://github.com/0xnurda/vault-dev/tree/students-vault-card
+
+## Final Withdrawal Verification
+
+- Network: Solana Devnet
+- Initial deposit: 100 TOKEN_A
+- Withdrawn amount: 99.940009 TOKEN_A
+- Remaining user shares: 0
+- Final wallet balance: 999.940009 TOKEN_A
+- Vault mode: Normal
+- UI verification: Passed
+- Transaction: https://explorer.solana.com/tx/3kRMYKLBmWfchnmS5rcMgZcmnXjLWm9UMroJuPMZfqX8obsxEY3HSEh6aU3EGBaaNyy3k3e6faWDE8EVxDdNVHPa?cluster=devnet
+
